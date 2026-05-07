@@ -5,13 +5,25 @@ services:
     build: ./service-a
     ports:
       - "5000:5000"
-    environment:
-      - DB_PASSWORD=admin1234
-      - SECRET_KEY=supersecret123
+    env_file:
+      - .env
+
+    restart: unless-stopped
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "service-a/health"]
+      interval: 15s
+      timeout: 10s
+      retries: 3
 
   service-b:
     build: ./service-b
     depends_on:
-      - service-a
+      service-a:
+        condition: service_healthy
+  
+    env_file:
+      - .env
+    restart: unless-stopped
     environment:
-      - SERVICE_A_URL=http://localhost:5000
+      - SERVICE_A_URL=http://service-a:5000
