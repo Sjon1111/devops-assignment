@@ -26,7 +26,7 @@ Optimized Docker layer caching by copying requirements.txt first
 Container would remain less secure, less efficient, and less reliable in production-like environments.
 ---
 
-## Fix 2: [Improved service-a docker file configuration ]
+## Fix 2: [Improved service-b docker file configuration ]
 
 **What was wrong:**
 container ran as root user
