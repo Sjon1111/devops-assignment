@@ -5,11 +5,11 @@ WORKDIR /app
 
 COPY requirements.txt .
 
-RUN pip install -r --no-cache-dir requirements.txt
-
-COPY . .
+RUN pip install --no-cache-dir -r requirements.txt
 
 RUN useradd -m serviceauser
+
+COPY --chown=serviceauser:serviceauser . .
 
 USER serviceauser
 
