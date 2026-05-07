@@ -1,17 +1,18 @@
 # Service A Dockerfile
-FROM python:3.11
+FROM python:3.11-slim
 
 WORKDIR /app
 
+COPY requirements.txt .
+
+RUN pip install -r --no-cache-dir requirements.txt
+
 COPY . .
 
-RUN pip install -r requirements.txt
+RUN useradd -m serviceauser
 
-ENV SECRET_KEY=supersecret123
-ENV DB_PASSWORD=admin1234
+USER serviceauser
 
 EXPOSE 5000
 
-USER root
-
-CMD ["python", "app.py"]
+CMD ["gunicorn", "--bind", "0.0.0.0:5000", "app:app"]
